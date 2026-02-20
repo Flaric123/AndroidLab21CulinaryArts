@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AndroidLab21CulinaryArts</string>
+    <string name="language">Язык</string>
+    <string name="language_choose_message">Выберите ваш язык</string>
+    <string name="system_value">системный</string>
+    <string name="ingredients">Ингредиенты</string>
+    <string name="type_of_dish">Тип блюда</string>
+    <string name="cuisine">Кухня</string>
+    <string name="cooking_steps">Как готовить?</string>
+    <string name="any_option">любой вариант</string>
+    <string name="cooking_cuisines_option_1">Русская</string>
+    <string name="cooking_cuisines_option_2">Английская</string>
+    <string name="cooking_cuisines_option_3">Французская</string>
+    <string name="cooking_types_option_1">завтрак</string>
+    <string name="cooking_types_option_2">обед</string>
+    <string name="cooking_types_option_3">ужин</string>
+    <string name="cuisines">Кухни</string>
+    <string name="types">Типы</string>
+</resources>

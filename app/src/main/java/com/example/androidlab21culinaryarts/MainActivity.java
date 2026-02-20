@@ -1,0 +1,150 @@
+package com.example.androidlab21culinaryarts;
+
+import android.annotation.SuppressLint;
+import android.app.AlertDialog;
+import android.content.Context;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.LinearLayout;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import com.example.androidlab21culinaryarts.components.RecipeComponent;
+import com.example.androidlab21culinaryarts.utils.DataProvider;
+import com.example.androidlab21culinaryarts.utils.LangUtils;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Stream;
+
+public class MainActivity extends AppCompatActivity {
+
+    LinearLayout itemContainer;
+    private static String selectedLocale=null;
+    private static String selectedCuisine=null;
+    private static String selectedType=null;
+    public LangUtils langUtils;
+    public DataProvider dataProvider;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+        itemContainer=findViewById(R.id.item_container);
+
+        langUtils=new LangUtils(this);
+        dataProvider=new DataProvider();
+
+        setupButtons();
+        createComponents();
+    }
+
+    public void setupButtons(){
+        Button langChange=findViewById(R.id.lang_change_btn);
+        Button cuisineFilter=findViewById(R.id.cuisines_filter_btn);
+        Button typeFilter=findViewById(R.id.types_filter_btn);
+
+        Runnable resetActivity = () -> {
+            createComponents();
+            MainActivity.this.recreate();
+        };
+
+        langChange.setOnClickListener(v -> {
+            String[] locales=getResources().getStringArray(R.array.languages_key);
+            locales=Arrays.copyOf(locales,locales.length+1);
+            String systemOption=getString(R.string.system_value);
+            locales[locales.length-1]=systemOption;
+            AlertDialog.Builder builder= new AlertDialog.Builder(this);
+            builder.setTitle(R.string.language_choose_message);
+            String[] finalLocales = locales;
+            int checkedItem=selectedLocale==null? (locales.length-1) : Arrays.asList(locales).indexOf(selectedLocale);
+            //Log.d("ATTENTION", Objects.requireNonNull(langUtils.getSavedLanguageCode()));
+            builder.setSingleChoiceItems(locales,checkedItem,(dialog, which) -> {
+                String selectedOption=finalLocales[which];
+                selectedLocale=Objects.equals(selectedOption, systemOption) ? null : selectedOption;
+                if (selectedLocale!=null){langUtils.setSavedLanguageCode(selectedLocale);}
+                else {langUtils.setSavedLanguageCode(langUtils.getSystemDefaultLanguageCode());}
+                resetActivity.run();
+                dialog.dismiss();
+            });
+            AlertDialog dialog=builder.create();
+            dialog.show();
+        });
+
+        cuisineFilter.setOnClickListener(v -> {
+            AlertDialog.Builder builder= new AlertDialog.Builder(this);
+            String[] cuisines=getResources().getStringArray(R.array.cooking_cuisines);
+            String anyOption=getString(R.string.any_option);
+            cuisines=Stream.concat(Arrays.stream(cuisines),Arrays.stream(new String[]{anyOption})).toArray(String[]::new);
+            String[] finalCuisines = cuisines;
+            int checkedItem=selectedCuisine==null? (cuisines.length-1) : Arrays.asList(cuisines).indexOf(selectedCuisine);
+            builder.setSingleChoiceItems(cuisines,checkedItem,((dialog, which) -> {
+                String selectedOption= finalCuisines[which];
+                selectedCuisine= Objects.equals(selectedOption, anyOption)?null:selectedOption;
+                resetActivity.run();
+                System.out.println(selectedOption);
+            }));
+            AlertDialog dialog=builder.create();
+            dialog.show();
+        });
+
+        typeFilter.setOnClickListener(v ->{
+            AlertDialog.Builder builder= new AlertDialog.Builder(this);
+            String anyOption=getString(R.string.any_option);
+            String[] types=getResources().getStringArray(R.array.cooking_types);
+            types=Stream.concat(Arrays.stream(types),Arrays.stream(new String[]{anyOption})).toArray(String[]::new);
+            int checkedItem=selectedType==null? (types.length-1) : Arrays.asList(types).indexOf(selectedType);
+            String[] finalTypes = types;
+            builder.setSingleChoiceItems(types,checkedItem,((dialog, which) -> {
+                String selectedOption= finalTypes[which];
+                selectedType= selectedOption.equals(anyOption)?null:selectedOption;
+                resetActivity.run();
+                System.out.println(selectedOption);
+            }));
+            AlertDialog dialog=builder.create();
+            dialog.show();
+        });
+    }
+
+    @SuppressLint("DefaultLocale")
+    public void createComponents(){
+        itemContainer.removeAllViews();
+        List<RecipeModel> recipes=dataProvider.getRecipes(selectedLocale!=null?selectedLocale:langUtils.getSystemDefaultLanguageCode(),
+                selectedCuisine,
+                selectedType);
+        System.out.println(recipes.size());
+        for (RecipeModel recipe: recipes){
+            System.out.println(recipe.recipeName);
+            RecipeComponent recipeComponent=new RecipeComponent(this);
+            recipeComponent.recipeName.setText(recipe.recipeName);
+            recipeComponent.recipeType.setText(recipe.recipeType);
+            recipeComponent.recipeCuisine.setText(recipe.recipeCuisine);
+            recipeComponent.recipeIngredients.setText(recipe.recipeIngredients);
+
+            StringBuilder resultString=new StringBuilder();
+            for (int i=0;i<recipe.recipeSteps.length;i++){
+                resultString.append(String.format("%d. %s%s",i+1,recipe.recipeSteps[i],i==recipe.recipeSteps.length-1?"":"\n"));
+            }
+            recipeComponent.recipeSteps.setText(resultString);
+
+            itemContainer.addView(recipeComponent);
+        }
+    }
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        LangUtils langUtils = new LangUtils(newBase);
+        super.attachBaseContext(langUtils.createContextBySavedLanguageCode());
+    }
+}

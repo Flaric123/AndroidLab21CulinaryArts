@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="languages_key">
+        <item>en</item>
+        <item>ru</item>
+        <item>fr</item>
+    </string-array>
+    <string-array name="cooking_cuisines">
+        <item>@string/cooking_cuisines_option_1</item>
+        <item>@string/cooking_cuisines_option_2</item>
+        <item>@string/cooking_cuisines_option_3</item>
+    </string-array>
+    <string-array name="cooking_types">
+        <item>@string/cooking_types_option_1</item>
+        <item>@string/cooking_types_option_2</item>
+        <item>@string/cooking_types_option_3</item>
+    </string-array>
+</resources>

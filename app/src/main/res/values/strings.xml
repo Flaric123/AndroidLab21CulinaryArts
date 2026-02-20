@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">AndroidLab21CulinaryArts</string>
+    <string name="language">Language</string>
+    <string name="language_choose_message">Choose your language</string>
+    <string name="system_value">system</string>
+    <string name="ingredients">Ingredients</string>
+    <string name="type_of_dish">Type of dish</string>
+    <string name="cuisine">Cuisine</string>
+    <string name="cooking_steps">How to cook?</string>
+    <string name="any_option">any option</string>
+    <string name="cooking_cuisines_option_1">Russian</string>
+    <string name="cooking_cuisines_option_2">English</string>
+    <string name="cooking_cuisines_option_3">French</string>
+    <string name="cooking_types_option_1">breakfast</string>
+    <string name="cooking_types_option_2">lunch</string>
+    <string name="cooking_types_option_3">dinner</string>
+    <string name="types">Types</string>
+</resources>
