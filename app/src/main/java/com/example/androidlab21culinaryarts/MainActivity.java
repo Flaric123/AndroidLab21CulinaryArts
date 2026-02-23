@@ -32,6 +32,7 @@ public class MainActivity extends AppCompatActivity {
     private static String selectedType=null;
     public LangUtils langUtils;
     public DataProvider dataProvider;
+    public MediaPlayer mPlayer;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,11 +55,15 @@ public class MainActivity extends AppCompatActivity {
         createComponents();
     }
 
-
+    public void playTransitionSound(){
+        mPlayer = MediaPlayer.create(this, R.raw.transition_sound);
+        mPlayer.setOnCompletionListener(mp -> mPlayer.stop());
+        mPlayer.start();
+    }
 
     public void playOpeningSound(){
         if (isStartup) {
-            MediaPlayer mPlayer = MediaPlayer.create(this, R.raw.startup_sound);
+            mPlayer = MediaPlayer.create(this, R.raw.startup_sound);
             mPlayer.setOnCompletionListener(mp -> mPlayer.stop());
             mPlayer.start();
             isStartup=false;
