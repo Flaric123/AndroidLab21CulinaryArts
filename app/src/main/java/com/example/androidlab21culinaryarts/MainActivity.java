@@ -3,6 +3,7 @@ package com.example.androidlab21culinaryarts;
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.content.Context;
+import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -25,6 +26,7 @@ import java.util.stream.Stream;
 public class MainActivity extends AppCompatActivity {
 
     LinearLayout itemContainer;
+    private static boolean isStartup=true;
     private static String selectedLocale=null;
     private static String selectedCuisine=null;
     private static String selectedType=null;
@@ -43,11 +45,24 @@ public class MainActivity extends AppCompatActivity {
         });
         itemContainer=findViewById(R.id.item_container);
 
+        playOpeningSound();
+
         langUtils=new LangUtils(this);
         dataProvider=new DataProvider();
 
         setupButtons();
         createComponents();
+    }
+
+
+
+    public void playOpeningSound(){
+        if (isStartup) {
+            MediaPlayer mPlayer = MediaPlayer.create(this, R.raw.startup_sound);
+            mPlayer.setOnCompletionListener(mp -> mPlayer.stop());
+            mPlayer.start();
+            isStartup=false;
+        }
     }
 
     public void setupButtons(){
@@ -57,7 +72,7 @@ public class MainActivity extends AppCompatActivity {
 
         Runnable resetActivity = () -> {
             createComponents();
-            MainActivity.this.recreate();
+            //MainActivity.this.recreate();
         };
 
         langChange.setOnClickListener(v -> {
