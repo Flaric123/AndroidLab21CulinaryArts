@@ -90,5 +90,21 @@
         android:layout_height="2dp"
         android:background="@android:color/darker_gray" />
 
+    <com.google.android.material.chip.Chip
+        android:id="@+id/audioChip"
+        android:text="AUDIO"
+        android:textAlignment="center"
+        android:visibility="gone"
+        android:checkable="true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <Button
+        android:id="@+id/videoBtn"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="VIDEO" />
+
 
 </androidx.appcompat.widget.LinearLayoutCompat>

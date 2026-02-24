@@ -5,6 +5,8 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.media.MediaPlayer;
 import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 
@@ -77,7 +79,7 @@ public class MainActivity extends AppCompatActivity {
 
         Runnable resetActivity = () -> {
             createComponents();
-            //MainActivity.this.recreate();
+            MainActivity.this.recreate();
         };
 
         langChange.setOnClickListener(v -> {
@@ -89,7 +91,6 @@ public class MainActivity extends AppCompatActivity {
             builder.setTitle(R.string.language_choose_message);
             String[] finalLocales = locales;
             int checkedItem=selectedLocale==null? (locales.length-1) : Arrays.asList(locales).indexOf(selectedLocale);
-            //Log.d("ATTENTION", Objects.requireNonNull(langUtils.getSavedLanguageCode()));
             builder.setSingleChoiceItems(locales,checkedItem,(dialog, which) -> {
                 String selectedOption=finalLocales[which];
                 selectedLocale=Objects.equals(selectedOption, systemOption) ? null : selectedOption;
@@ -157,6 +158,25 @@ public class MainActivity extends AppCompatActivity {
                 resultString.append(String.format("%d. %s%s",i+1,recipe.recipeSteps[i],i==recipe.recipeSteps.length-1?"":"\n"));
             }
             recipeComponent.recipeSteps.setText(resultString);
+
+            if (recipe.audio!=null && recipe.video!=null){
+                recipeComponent.audioChip.setVisibility(View.VISIBLE);
+                recipeComponent.audioChip.setOnCheckedChangeListener((buttonView, isChecked) -> {
+                    if (isChecked) {
+                        mPlayer = MediaPlayer.create(this, recipe.audio);
+                        mPlayer.setOnCompletionListener(mp -> mPlayer.stop());
+                        mPlayer.start();
+                    }
+                    else{
+                        mPlayer.pause();
+                    }
+                });
+
+                recipeComponent.videoBtn.setVisibility(View.VISIBLE);
+                recipeComponent.videoBtn.setOnClickListener(v -> {
+                    Log.d("HELLO","hi");
+                });
+            }
 
             itemContainer.addView(recipeComponent);
         }

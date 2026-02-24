@@ -2,6 +2,7 @@ package com.example.androidlab21culinaryarts.utils;
 
 import androidx.annotation.Nullable;
 
+import com.example.androidlab21culinaryarts.R;
 import com.example.androidlab21culinaryarts.RecipeModel;
 
 import java.util.Arrays;
@@ -34,7 +35,9 @@ public class DataProvider {
                                     "Солянка домашняя готова!",
                             "При подаче к столу в каждую порцию добавьте сметану, немного рубленой зелени, если есть — ломтик лимона, несколько маслин или каперсов.\n" +
                                     "Приятного аппетита!"
-                    }),
+                    },
+                    R.raw.solyanka_ru,
+                    R.raw.solyanka),
             new RecipeModel("fr",
                     "Solyanka",
                     "Russe",
@@ -57,7 +60,9 @@ public class DataProvider {
                                     "La soupe Solyanka maison est prête!",
                             "Au moment de servir, ajoutez dans chaque portion de la crème aigre, un peu de persil haché, si vous en avez — un quartier de citron, quelques olives ou câpres.\n" +
                                     "Bon appétit!"
-                    }),
+                    },
+                    R.raw.solyanka_fr,
+                    R.raw.solyanka),
             new RecipeModel("en",
                     "Solyanka",
                     "Russian",
@@ -80,7 +85,9 @@ public class DataProvider {
                                     "Homemade Solyanka is ready!",
                             "When serving, add sour cream to each portion, some chopped greens, if available — a lemon slice, a few olives or capers.\n" +
                                     "Enjoy your meal!"
-                    }),
+                    },
+                    R.raw.solyanka_en,
+                    R.raw.solyanka),
             new RecipeModel("ru",
                     "Яичница по-бирмингемски",
                     "Английская",
