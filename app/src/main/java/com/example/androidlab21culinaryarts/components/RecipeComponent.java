@@ -8,6 +8,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.VideoView;
 
 import androidx.annotation.DrawableRes;
 import androidx.annotation.Nullable;
@@ -20,6 +21,7 @@ public class RecipeComponent extends LinearLayoutCompat {
     public TextView recipeName, recipeType, recipeCuisine, recipeIngredients, recipeSteps;
     public Chip audioChip;
     public Button videoBtn;
+    public VideoView videoView;
 
     public RecipeComponent(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);

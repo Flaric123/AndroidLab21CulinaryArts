@@ -106,5 +106,4 @@
         android:layout_height="wrap_content"
         android:text="VIDEO" />
 
-
 </androidx.appcompat.widget.LinearLayoutCompat>

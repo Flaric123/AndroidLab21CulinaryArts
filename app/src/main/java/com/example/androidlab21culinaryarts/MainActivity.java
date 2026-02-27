@@ -3,6 +3,7 @@ package com.example.androidlab21culinaryarts;
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.content.Context;
+import android.content.Intent;
 import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.util.Log;
@@ -174,7 +175,9 @@ public class MainActivity extends AppCompatActivity {
 
                 recipeComponent.videoBtn.setVisibility(View.VISIBLE);
                 recipeComponent.videoBtn.setOnClickListener(v -> {
-                    Log.d("HELLO","hi");
+                    Intent intent = new Intent(this, VideoActivity.class);
+                    intent.putExtra(VideoActivity.VIDEO_RES, recipe.video);
+                    startActivity(intent);
                 });
             }
 
