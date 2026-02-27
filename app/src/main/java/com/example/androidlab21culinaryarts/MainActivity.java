@@ -84,6 +84,7 @@ public class MainActivity extends AppCompatActivity {
         };
 
         langChange.setOnClickListener(v -> {
+            playTransitionSound();
             String[] locales=getResources().getStringArray(R.array.languages_key);
             locales=Arrays.copyOf(locales,locales.length+1);
             String systemOption=getString(R.string.system_value);
@@ -105,6 +106,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         cuisineFilter.setOnClickListener(v -> {
+            playTransitionSound();
             AlertDialog.Builder builder= new AlertDialog.Builder(this);
             String[] cuisines=getResources().getStringArray(R.array.cooking_cuisines);
             String anyOption=getString(R.string.any_option);
@@ -122,6 +124,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         typeFilter.setOnClickListener(v ->{
+            playTransitionSound();
             AlertDialog.Builder builder= new AlertDialog.Builder(this);
             String anyOption=getString(R.string.any_option);
             String[] types=getResources().getStringArray(R.array.cooking_types);
@@ -169,12 +172,13 @@ public class MainActivity extends AppCompatActivity {
                         mPlayer.start();
                     }
                     else{
-                        mPlayer.pause();
+                        mPlayer.stop();
                     }
                 });
 
                 recipeComponent.videoBtn.setVisibility(View.VISIBLE);
                 recipeComponent.videoBtn.setOnClickListener(v -> {
+                    playTransitionSound();
                     Intent intent = new Intent(this, VideoActivity.class);
                     intent.putExtra(VideoActivity.VIDEO_RES, recipe.video);
                     startActivity(intent);
@@ -189,5 +193,15 @@ public class MainActivity extends AppCompatActivity {
     protected void attachBaseContext(Context newBase) {
         LangUtils langUtils = new LangUtils(newBase);
         super.attachBaseContext(langUtils.createContextBySavedLanguageCode());
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (mPlayer!=null){
+            mPlayer.stop();
+            mPlayer.release();
+            mPlayer=null;
+        }
     }
 }
