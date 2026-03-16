@@ -2,15 +2,12 @@ package com.example.androidlab21culinaryarts.components;
 
 import android.content.Context;
 import android.util.AttributeSet;
-import android.view.LayoutInflater;
+import android.view.View;
 import android.widget.Button;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.VideoView;
 
-import androidx.annotation.DrawableRes;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.LinearLayoutCompat;
 
@@ -18,7 +15,8 @@ import com.example.androidlab21culinaryarts.R;
 import com.google.android.material.chip.Chip;
 
 public class RecipeComponent extends LinearLayoutCompat {
-    public TextView recipeName, recipeType, recipeCuisine, recipeIngredients, recipeSteps;
+    private LinearLayout recipeStepsContainer;
+    public TextView recipeName, recipeType, recipeCuisine, recipeIngredients;
     public Chip audioChip;
     public Button videoBtn;
 
@@ -45,8 +43,12 @@ public class RecipeComponent extends LinearLayoutCompat {
         recipeType=findViewById(R.id.recipe_type);
         recipeCuisine=findViewById(R.id.recipe_cuisine);
         recipeIngredients=findViewById(R.id.recipe_ingredients);
-        recipeSteps=findViewById(R.id.recipe_steps);
+        recipeStepsContainer=findViewById(R.id.cooking_steps_container);
         audioChip=findViewById(R.id.audioChip);
         videoBtn=findViewById(R.id.videoBtn);
+    }
+
+    public void addRecipeStep(View view) {
+        recipeStepsContainer.addView(view);
     }
 }

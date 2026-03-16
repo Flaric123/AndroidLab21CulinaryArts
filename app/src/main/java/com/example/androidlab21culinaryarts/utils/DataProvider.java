@@ -3,7 +3,8 @@ package com.example.androidlab21culinaryarts.utils;
 import androidx.annotation.Nullable;
 
 import com.example.androidlab21culinaryarts.R;
-import com.example.androidlab21culinaryarts.RecipeModel;
+import com.example.androidlab21culinaryarts.models.RecipeModel;
+import com.example.androidlab21culinaryarts.models.TimerModel;
 
 import java.util.Arrays;
 import java.util.List;
@@ -37,7 +38,11 @@ public class DataProvider {
                                     "Приятного аппетита!"
                     },
                     R.raw.solyanka_ru,
-                    R.raw.solyanka),
+                    R.raw.solyanka,
+                    new TimerModel[]{
+                            new TimerModel(8,10),
+                            new TimerModel(4,600),
+                    }),
             new RecipeModel("fr",
                     "Solyanka",
                     "Russe",

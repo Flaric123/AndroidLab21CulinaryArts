@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
+    android:id="@+id/main_container"
     android:layout_margin="5dp"
     android:layout_height="wrap_content"
     android:orientation="vertical">
@@ -77,12 +78,11 @@
         android:gravity="center"
         android:text="@string/cooking_steps"
         android:textSize="20dp"/>
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="fill"
-        android:id="@+id/recipe_steps"
-        android:text="Cooking steps"/>
+        android:orientation="vertical"
+        android:id="@+id/cooking_steps_container"/>
 
     <View
         android:layout_width="match_parent"

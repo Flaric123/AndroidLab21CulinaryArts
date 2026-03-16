@@ -6,10 +6,10 @@ import android.content.Context;
 import android.content.Intent;
 import android.media.MediaPlayer;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -18,6 +18,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.androidlab21culinaryarts.components.RecipeComponent;
+import com.example.androidlab21culinaryarts.components.TimerComponent;
+import com.example.androidlab21culinaryarts.models.RecipeModel;
+import com.example.androidlab21culinaryarts.models.TimerModel;
 import com.example.androidlab21culinaryarts.utils.DataProvider;
 import com.example.androidlab21culinaryarts.utils.LangUtils;
 
@@ -67,7 +70,7 @@ public class MainActivity extends AppCompatActivity {
     public void playOpeningSound(){
         if (isStartup) {
             mPlayer = MediaPlayer.create(this, R.raw.startup_sound);
-            mPlayer.setOnCompletionListener(mp -> mPlayer.stop());
+            mPlayer.setOnCompletionListener(MediaPlayer::stop);
             mPlayer.start();
             isStartup=false;
         }
@@ -117,7 +120,6 @@ public class MainActivity extends AppCompatActivity {
                 String selectedOption= finalCuisines[which];
                 selectedCuisine= Objects.equals(selectedOption, anyOption)?null:selectedOption;
                 resetActivity.run();
-                System.out.println(selectedOption);
             }));
             AlertDialog dialog=builder.create();
             dialog.show();
@@ -135,7 +137,6 @@ public class MainActivity extends AppCompatActivity {
                 String selectedOption= finalTypes[which];
                 selectedType= selectedOption.equals(anyOption)?null:selectedOption;
                 resetActivity.run();
-                System.out.println(selectedOption);
             }));
             AlertDialog dialog=builder.create();
             dialog.show();
@@ -148,20 +149,35 @@ public class MainActivity extends AppCompatActivity {
         List<RecipeModel> recipes=dataProvider.getRecipes(selectedLocale!=null?selectedLocale:langUtils.getSystemDefaultLanguageCode(),
                 selectedCuisine,
                 selectedType);
-        System.out.println(recipes.size());
         for (RecipeModel recipe: recipes){
-            System.out.println(recipe.recipeName);
             RecipeComponent recipeComponent=new RecipeComponent(this);
             recipeComponent.recipeName.setText(recipe.recipeName);
             recipeComponent.recipeType.setText(recipe.recipeType);
             recipeComponent.recipeCuisine.setText(recipe.recipeCuisine);
             recipeComponent.recipeIngredients.setText(recipe.recipeIngredients);
 
-            StringBuilder resultString=new StringBuilder();
             for (int i=0;i<recipe.recipeSteps.length;i++){
-                resultString.append(String.format("%d. %s%s",i+1,recipe.recipeSteps[i],i==recipe.recipeSteps.length-1?"":"\n"));
+                TextView tv= new TextView(recipeComponent.getContext());
+                tv.setText(String.format("%d. %s",i+1,recipe.recipeSteps[i]));
+                tv.setTextSize(20);
+                LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                );
+                recipeComponent.addRecipeStep(tv);
+
+                System.out.println(recipe.timerData);
+
+                if (recipe.timerData!=null) {
+                    for (TimerModel model : recipe.timerData) {
+                        if (model.cookingStep == (i + 1)) {
+                            TimerComponent timerComponent = new TimerComponent(this);
+                            TimerViewModel timerViewModel = new TimerViewModel(model, timerComponent);
+                            recipeComponent.addRecipeStep(timerComponent);
+                        }
+                    }
+                }
             }
-            recipeComponent.recipeSteps.setText(resultString);
 
             if (recipe.audio!=null && recipe.video!=null){
                 recipeComponent.audioChip.setVisibility(View.VISIBLE);
