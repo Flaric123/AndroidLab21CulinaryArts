@@ -44,4 +44,16 @@ public class RecipeModel {
         this.audio=null;
         this.video=null;
     }
+
+    public RecipeModel(String recipeLocale, String recipeName, String recipeCuisine, String recipeType, String recipeIngredients, String[] recipeSteps, TimerModel[] timerData) {
+        this.recipeLocale = recipeLocale;
+        this.recipeName = recipeName;
+        this.recipeCuisine = recipeCuisine;
+        this.recipeType = recipeType;
+        this.recipeIngredients = recipeIngredients;
+        this.recipeSteps = recipeSteps;
+        this.timerData=timerData;
+        this.audio=null;
+        this.video=null;
+    }
 }

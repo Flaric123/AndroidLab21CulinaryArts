@@ -1,23 +1,31 @@
 package com.example.androidlab21culinaryarts;
 
+import android.app.AlertDialog;
+import android.content.Context;
 import android.graphics.Color;
 import android.os.CountDownTimer;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.NumberPicker;
 
 import com.example.androidlab21culinaryarts.components.TimerComponent;
 import com.example.androidlab21culinaryarts.models.TimerModel;
-
 import java.util.Locale;
 
 public class TimerViewModel {
     private long time=-1;
     private CountDownTimer timer=null;
-    private TimerModel model;
-    private TimerComponent uiComponent;
-    private boolean isPaused=false;
+    private final TimerModel model;
+    private final TimerComponent uiComponent;
+    private boolean isPaused=true;
+    private final Context context;
+    private final Runnable runAfterComplete;
 
-    public TimerViewModel(TimerModel model, TimerComponent uiComponent) {
+    public TimerViewModel(TimerModel model, TimerComponent uiComponent, Context context, Runnable runAfterComplete) {
         this.model=model;
         this.uiComponent = uiComponent;
+        this.context=context;
+        this.runAfterComplete=runAfterComplete;
         changeTimerText(model.time_in_seconds*1000);
 
         bindUIEvents();
@@ -51,9 +59,14 @@ public class TimerViewModel {
         timer = new CountDownTimer(time, 1000) {
             @Override
             public void onFinish() {
+                if (runAfterComplete!=null)
+                    runAfterComplete.run();
                 timer = null;
                 time= model.time_in_seconds*1000;
                 changeTimerText(time);
+                isPaused=true;
+                uiComponent.changeCurrentTimeState(true);
+                System.out.println("Timer Finished!");
             }
             @Override
             public void onTick(long millisUntilFinished) {
@@ -73,7 +86,7 @@ public class TimerViewModel {
         }
     }
 
-    public void resetTimer(){
+    public void resetTimerFromDialog(){
         time=model.time_in_seconds*1000;
         System.out.println(time);
         if (timer!=null){
@@ -81,10 +94,41 @@ public class TimerViewModel {
             timer = null;
         }
 
-        isPaused = false;
-        this.time=time;
+        isPaused = true;
         uiComponent.changeCurrentTimeState(isPaused);
         changeTimerText(model.time_in_seconds*1000);
+    }
+
+    public void setTimerFromDialog(Context context) {
+        LayoutInflater inflater = LayoutInflater.from(context);
+
+        View view = inflater.inflate(R.layout.dialog_time_picker, null);
+
+        NumberPicker hourPicker = view.findViewById(R.id.np_hour);
+        hourPicker.setMaxValue(23);
+        hourPicker.setMinValue(0);
+
+        NumberPicker minutePicker = view.findViewById(R.id.np_minute);
+        minutePicker.setMaxValue(59);
+
+        NumberPicker secondPicker = view.findViewById(R.id.np_second);
+        secondPicker.setMinValue(1);
+        secondPicker.setMaxValue(59);
+
+        new AlertDialog.Builder(context)
+                .setTitle("Выберите время")
+                .setView(view)
+                .setPositiveButton("OK", (dialog, which) -> {
+                    int h = hourPicker.getValue();
+                    int m = minutePicker.getValue();
+                    int s = secondPicker.getValue();
+
+                    System.out.println("time chosen:"+(h*3600000+m*60000+s*1000));
+                    pauseTimer();
+                    time = (h * 3600000L + m * 60000L + s * 1000L);
+                    changeTimerText(time);
+                })
+                .show();
     }
 
     public void bindUIEvents(){
@@ -96,7 +140,11 @@ public class TimerViewModel {
         });
 
         uiComponent.resetButton.setOnClickListener(v -> {
-            resetTimer();
+            resetTimerFromDialog();
+        });
+
+        uiComponent.timerText.setOnClickListener(v ->{
+            setTimerFromDialog(context);
         });
     }
 }

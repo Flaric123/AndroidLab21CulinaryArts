@@ -168,11 +168,16 @@ public class MainActivity extends AppCompatActivity {
 
                 System.out.println(recipe.timerData);
 
+
                 if (recipe.timerData!=null) {
                     for (TimerModel model : recipe.timerData) {
                         if (model.cookingStep == (i + 1)) {
                             TimerComponent timerComponent = new TimerComponent(this);
-                            TimerViewModel timerViewModel = new TimerViewModel(model, timerComponent);
+                            new TimerViewModel(model, timerComponent, this, () -> {
+                                mPlayer = MediaPlayer.create(this, model.finishSound);
+                                mPlayer.setOnCompletionListener(mp -> mPlayer.stop());
+                                mPlayer.start();
+                            });
                             recipeComponent.addRecipeStep(timerComponent);
                         }
                     }
