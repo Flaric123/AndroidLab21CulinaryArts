@@ -1,17 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="75dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:gravity="center_vertical"
     android:orientation="horizontal">
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:layout_height="match_parent"
-        android:layout_width="110dp"
+        app:icon="@drawable/play_solid"
+        app:cornerRadius="5dp"
+        app:iconGravity="top"
+        app:iconSize="55dp"
+        android:layout_width="75dp"
         android:gravity="center"
         android:id="@+id/play_button"
-        android:text="▶"
         android:textSize="30sp"
         />
 
@@ -25,13 +28,16 @@
         android:layout_weight="1"
         android:layout_height="match_parent"/>
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/reset_button"
         android:layout_height="match_parent"
-        android:layout_width="110dp"
+        android:layout_width="75dp"
         android:gravity="center"
         android:textSize="30sp"
-        android:text="↳↰"
+        app:icon="@drawable/restart"
+        app:iconGravity="top"
+        app:iconSize="50dp"
+        app:cornerRadius="5dp"
         />
 
 </LinearLayout>
